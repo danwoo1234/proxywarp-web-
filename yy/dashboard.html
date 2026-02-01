@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - ProxyWarp</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+    <link href="css/dashboard.css" rel="stylesheet">
+</head>
+<body>
+    <div class="bg-animated"></div>
+    <div class="grid-pattern"></div>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="scrolled">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-shield-alt"></i>
+                ProxyWarp
+            </a>
+            <div class="nav-buttons" id="nav-user-area">
+                <!-- Will be populated by JS -->
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Layout -->
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-user">
+                <div class="user-avatar" id="user-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="user-info">
+                    <div class="user-name" id="user-name">User</div>
+                    <div class="user-plan" id="user-plan">Free Trial</div>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="sidebar-section-title">Main</div>
+                <ul class="sidebar-menu">
+                    <li>
+                        <a href="#overview" class="active" data-section="overview">
+                            <i class="fas fa-home"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#buy-proxy" data-section="buy-proxy">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span>Buy Proxy</span>
+                            <span class="badge new">NEW</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#proxies" data-section="proxies">
+                            <i class="fas fa-server"></i>
+                            <span>My Proxies</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#ip-status" data-section="ip-status">
+                            <i class="fas fa-chart-pie"></i>
+                            <span>IP Status</span>
+                        </a>
+                    </li>
+                </ul>
+
+                <div class="sidebar-divider"></div>
+                <div class="sidebar-section-title">Settings</div>
+                <ul class="sidebar-menu">
+                    <li>
+                        <a href="#usage" data-section="usage">
+                            <i class="fas fa-chart-bar"></i>
+                            <span>Usage Stats</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#api" data-section="api">
+                            <i class="fas fa-key"></i>
+                            <span>API Key</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#billing" data-section="billing">
+                            <i class="fas fa-credit-card"></i>
+                            <span>Billing</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#settings" data-section="settings">
+                            <i class="fas fa-cog"></i>
+                            <span>Settings</span>
+                        </a>
+                    </li>
+                </ul>
+
+                <div class="sidebar-divider"></div>
+                <ul class="sidebar-menu">
+                    <li>
+                        <a href="#" onclick="logout()">
+                            <i class="fas fa-sign-out-alt"></i>
+                            <span>Logout</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="sidebar-upgrade" id="upgrade-box">
+                <div class="upgrade-icon">
+                    <i class="fas fa-crown"></i>
+                </div>
+                <h4>Upgrade Plan</h4>
+                <p>Get more features</p>
+                <a href="index.html#pricing" class="btn btn-primary btn-small btn-block">
+                    Upgrade
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Overview Section -->
+            <section id="overview" class="dashboard-section active">
+                <div class="section-title">
+                    <h1>Dashboard</h1>
+                    <p>Monitor your proxy service at a glance</p>
+                </div>
+
+                <!-- Stats Grid -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-card-header">
+                            <h4>Active Proxies</h4>
+                            <div class="stat-card-icon primary">
+                                <i class="fas fa-server"></i>
+                            </div>
+                        </div>
+                        <div class="value gradient" id="stat-proxies">0</div>
+                        <div class="change positive">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>Running normally</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-card-header">
+                            <h4>Total Requests</h4>
+                            <div class="stat-card-icon success">
+                                <i class="fas fa-exchange-alt"></i>
+                            </div>
+                        </div>
+                        <div class="value gradient" id="stat-requests">0</div>
+                        <div class="change positive">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>12% increase</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-card-header">
+                            <h4>Data Usage</h4>
+                            <div class="stat-card-icon warning">
+                                <i class="fas fa-database"></i>
+                            </div>
+                        </div>
+                        <div class="value gradient" id="stat-data">0 GB</div>
+                        <div class="change">
+                            <span>Unlimited</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-card-header">
+                            <h4>Risk Score</h4>
+                            <div class="stat-card-icon" id="risk-icon">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                        </div>
+                        <div class="value" id="stat-risk">0</div>
+                        <div class="risk-bar-container">
+                            <div class="risk-bar" id="risk-bar"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="quick-actions">
+                    <h3>Quick Actions</h3>
+                    <div class="actions-grid">
+                        <button class="action-card" onclick="showSection('buy-proxy')">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span>Buy Proxy</span>
+                        </button>
+                        <button class="action-card" onclick="rotateAllIPs()">
+                            <i class="fas fa-sync-alt"></i>
+                            <span>Rotate All IPs</span>
+                        </button>
+                        <button class="action-card" onclick="exportProxies()">
+                            <i class="fas fa-download"></i>
+                            <span>Export Proxies</span>
+                        </button>
+                        <button class="action-card" onclick="testConnection()">
+                            <i class="fas fa-wifi"></i>
+                            <span>Test Connection</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="activity-section">
+                    <h3>Recent Activity</h3>
+                    <div class="activity-list" id="activity-list">
+                        <div class="activity-empty">
+                            <i class="fas fa-history"></i>
+                            <p>No activity yet</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Buy Proxy Section (NEW - Proxy-Cheap Integration) -->
+            <section id="buy-proxy" class="dashboard-section">
+                <div class="section-title">
+                    <h1>Buy Proxy</h1>
+                    <p>Purchase high-quality proxies powered by Proxy-Cheap</p>
+                </div>
+
+                <!-- Proxy Products -->
+                <div class="proxy-products-grid" id="proxy-products">
+                    <div class="proxy-product-card">
+                        <div class="product-icon residential">
+                            <i class="fas fa-home"></i>
+                        </div>
+                        <h3>Residential Proxies</h3>
+                        <p>Real residential IPs from ISPs worldwide</p>
+                        <div class="product-price">
+                            <span class="price">$2.50</span>
+                            <span class="unit">/GB</span>
+                        </div>
+                        <ul class="product-features">
+                            <li><i class="fas fa-check"></i> 195+ Countries</li>
+                            <li><i class="fas fa-check"></i> City-level targeting</li>
+                            <li><i class="fas fa-check"></i> HTTP/HTTPS/SOCKS5</li>
+                            <li><i class="fas fa-check"></i> Auto-rotation</li>
+                        </ul>
+                        <button class="btn btn-primary btn-block" onclick="openPurchaseModal('residential')">
+                            <i class="fas fa-shopping-cart"></i> Buy Now
+                        </button>
+                    </div>
+
+                    <div class="proxy-product-card featured">
+                        <span class="product-badge">POPULAR</span>
+                        <div class="product-icon datacenter">
+                            <i class="fas fa-server"></i>
+                        </div>
+                        <h3>Datacenter Proxies</h3>
+                        <p>Fast and reliable datacenter IPs</p>
+                        <div class="product-price">
+                            <span class="price">$1.00</span>
+                            <span class="unit">/IP/mo</span>
+                        </div>
+                        <ul class="product-features">
+                            <li><i class="fas fa-check"></i> Dedicated IPs</li>
+                            <li><i class="fas fa-check"></i> Unlimited Bandwidth</li>
+                            <li><i class="fas fa-check"></i> HTTP/HTTPS/SOCKS5</li>
+                            <li><i class="fas fa-check"></i> 99.9% Uptime</li>
+                        </ul>
+                        <button class="btn btn-primary btn-block" onclick="openPurchaseModal('datacenter')">
+                            <i class="fas fa-shopping-cart"></i> Buy Now
+                        </button>
+                    </div>
+
+                    <div class="proxy-product-card">
+                        <div class="product-icon mobile">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <h3>Mobile Proxies</h3>
+                        <p>Real 4G/5G mobile carrier IPs</p>
+                        <div class="product-price">
+                            <span class="price">$5.00</span>
+                            <span class="unit">/GB</span>
+                        </div>
+                        <ul class="product-features">
+                            <li><i class="fas fa-check"></i> Real Mobile IPs</li>
+                            <li><i class="fas fa-check"></i> Auto-rotation</li>
+                            <li><i class="fas fa-check"></i> 100+ Countries</li>
+                            <li><i class="fas fa-check"></i> Highest Trust Score</li>
+                        </ul>
+                        <button class="btn btn-primary btn-block" onclick="openPurchaseModal('mobile')">
+                            <i class="fas fa-shopping-cart"></i> Buy Now
+                        </button>
+                    </div>
+
+                    <div class="proxy-product-card">
+                        <div class="product-icon isp">
+                            <i class="fas fa-network-wired"></i>
+                        </div>
+                        <h3>ISP Proxies</h3>
+                        <p>Static residential quality IPs</p>
+                        <div class="product-price">
+                            <span class="price">$2.00</span>
+                            <span class="unit">/IP/mo</span>
+                        </div>
+                        <ul class="product-features">
+                            <li><i class="fas fa-check"></i> Static IPs</li>
+                            <li><i class="fas fa-check"></i> Residential Quality</li>
+                            <li><i class="fas fa-check"></i> Unlimited Bandwidth</li>
+                            <li><i class="fas fa-check"></i> Long Sessions</li>
+                        </ul>
+                        <button class="btn btn-primary btn-block" onclick="openPurchaseModal('isp')">
+                            <i class="fas fa-shopping-cart"></i> Buy Now
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Account Balance -->
+                <div class="balance-card">
+                    <div class="balance-info">
+                        <h4>Account Balance</h4>
+                        <div class="balance-amount" id="account-balance">$0.00</div>
+                    </div>
+                    <button class="btn btn-secondary" onclick="addFunds()">
+                        <i class="fas fa-plus"></i> Add Funds
+                    </button>
+                </div>
+            </section>
+
+            <!-- Proxies Section -->
+            <section id="proxies" class="dashboard-section">
+                <div class="section-title">
+                    <h1>My Proxies</h1>
+                    <p>Manage your active proxies</p>
+                </div>
+
+                <div class="proxy-toolbar">
+                    <div class="toolbar-left">
+                        <button class="btn btn-primary" onclick="showSection('buy-proxy')">
+                            <i class="fas fa-plus"></i>
+                            Buy Proxy
+                        </button>
+                        <button class="btn btn-secondary" onclick="rotateAllIPs()">
+                            <i class="fas fa-sync-alt"></i>
+                            Rotate All
+                        </button>
+                    </div>
+                    <div class="toolbar-right">
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" placeholder="Search proxies..." id="proxy-search">
+                        </div>
+                        <select class="form-select" id="proxy-filter">
+                            <option value="all">All</option>
+                            <option value="active">Active</option>
+                            <option value="expired">Expired</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="proxy-list" id="proxy-list">
+                    <div class="proxy-empty">
+                        <i class="fas fa-server"></i>
+                        <h3>No proxies yet</h3>
+                        <p>Purchase your first proxy to get started</p>
+                        <button class="btn btn-primary" onclick="showSection('buy-proxy')">
+                            <i class="fas fa-shopping-cart"></i> Buy Proxy
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- IP Status Section -->
+            <section id="ip-status" class="dashboard-section">
+                <div class="section-title">
+                    <h1>IP Status Dashboard</h1>
+                    <p>View Clean / Warm / Hot status, Risk score, and recommended uses</p>
+                </div>
+
+                <div class="ip-status-overview">
+                    <div class="status-summary">
+                        <div class="summary-card clean">
+                            <div class="summary-icon">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div class="summary-content">
+                                <div class="summary-value" id="clean-count">0</div>
+                                <div class="summary-label">Clean IPs</div>
+                            </div>
+                        </div>
+                        <div class="summary-card warm">
+                            <div class="summary-icon">
+                                <i class="fas fa-exclamation-circle"></i>
+                            </div>
+                            <div class="summary-content">
+                                <div class="summary-value" id="warm-count">0</div>
+                                <div class="summary-label">Warm IPs</div>
+                            </div>
+                        </div>
+                        <div class="summary-card hot">
+                            <div class="summary-icon">
+                                <i class="fas fa-fire"></i>
+                            </div>
+                            <div class="summary-content">
+                                <div class="summary-value" id="hot-count">0</div>
+                                <div class="summary-label">Hot IPs</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ip-dashboard" id="ip-dashboard">
+                    <div class="ip-dashboard-header">
+                        <h3>IP Details</h3>
+                        <div class="ip-dashboard-actions">
+                            <button class="btn btn-small btn-secondary" onclick="refreshIPStatus()">
+                                <i class="fas fa-sync-alt"></i>
+                                Refresh
+                            </button>
+                        </div>
+                    </div>
+                    <div class="ip-status-grid" id="ip-status-grid">
+                        <!-- IP cards will be populated by JS -->
+                    </div>
+                </div>
+
+                <!-- IP History Report (Premium) -->
+                <div class="ip-history-section" id="ip-history-section">
+                    <div class="premium-banner">
+                        <div class="premium-icon">
+                            <i class="fas fa-crown"></i>
+                        </div>
+                        <div class="premium-content">
+                            <h3>IP History Report</h3>
+                            <p>View First seen / Usage score / Risk exposure</p>
+                        </div>
+                        <a href="index.html#pricing" class="btn btn-warning">
+                            Upgrade to Premium
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Usage Section -->
+            <section id="usage" class="dashboard-section">
+                <div class="section-title">
+                    <h1>Usage Statistics</h1>
+                    <p>Detailed usage analytics</p>
+                </div>
+
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <h3>Request Trend</h3>
+                        <div class="chart-filters">
+                            <button class="chart-filter active" data-range="7d">7 Days</button>
+                            <button class="chart-filter" data-range="30d">30 Days</button>
+                            <button class="chart-filter" data-range="90d">90 Days</button>
+                        </div>
+                    </div>
+                    <div class="chart-body" id="usage-chart">
+                        <!-- Chart will be rendered by JS -->
+                    </div>
+                </div>
+
+                <div class="usage-breakdown">
+                    <h3>Usage Breakdown</h3>
+                    <div class="breakdown-grid">
+                        <div class="breakdown-card">
+                            <h4>Usage by Target</h4>
+                            <div class="breakdown-item">
+                                <span>General Websites</span>
+                                <div class="breakdown-bar">
+                                    <div class="fill" style="width: 65%"></div>
+                                </div>
+                                <span>65%</span>
+                            </div>
+                            <div class="breakdown-item">
+                                <span>Search Engines</span>
+                                <div class="breakdown-bar">
+                                    <div class="fill warning" style="width: 25%"></div>
+                                </div>
+                                <span>25%</span>
+                            </div>
+                            <div class="breakdown-item">
+                                <span>Social Media</span>
+                                <div class="breakdown-bar">
+                                    <div class="fill danger" style="width: 10%"></div>
+                                </div>
+                                <span>10%</span>
+                            </div>
+                        </div>
+                        <div class="breakdown-card">
+                            <h4>Usage by Country</h4>
+                            <div class="breakdown-item">
+                                <span>🇺🇸 USA</span>
+                                <div class="breakdown-bar">
+                                    <div class="fill" style="width: 45%"></div>
+                                </div>
+                                <span>45%</span>
+                            </div>
+                            <div class="breakdown-item">
+                                <span>🇯🇵 Japan</span>
+                                <div class="breakdown-bar">
+                                    <div class="fill" style="width: 30%"></div>
+                                </div>
+                                <span>30%</span>
+                            </div>
+                            <div class="breakdown-item">
+                                <span>🇰🇷 Korea</span>
+                                <div class="breakdown-bar">
+                                    <div class="fill" style="width: 25%"></div>
+                                </div>
+                                <span>25%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- API Section -->
+            <section id="api" class="dashboard-section">
+                <div class="section-title">
+                    <h1>API Key</h1>
+                    <p>Manage proxies programmatically via API</p>
+                </div>
+
+                <div class="api-key-card">
+                    <div class="api-key-header">
+                        <h3>API Key</h3>
+                        <button class="btn btn-small btn-secondary" onclick="regenerateApiKey()">
+                            <i class="fas fa-redo"></i>
+                            Regenerate
+                        </button>
+                    </div>
+                    <div class="api-key-display">
+                        <code id="api-key">pk_live_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</code>
+                        <button class="copy-btn" onclick="copyApiKey()">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                    </div>
+                    <p class="api-key-warning">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        Do not share this key publicly
+                    </p>
+                </div>
+
+                <div class="api-docs">
+                    <h3>Quick Start</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>cURL</span>
+                            <button class="copy-btn" onclick="copyCode(this)">
+                                <i class="fas fa-copy"></i>
+                            </button>
+                        </div>
+                        <pre><code>curl -X GET "https://api.proxywarp.com/v1/proxies" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Content-Type: application/json"</code></pre>
+                    </div>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>Python</span>
+                            <button class="copy-btn" onclick="copyCode(this)">
+                                <i class="fas fa-copy"></i>
+                            </button>
+                        </div>
+                        <pre><code>import requests
+
+api_key = "YOUR_API_KEY"
+response = requests.get(
+    "https://api.proxywarp.com/v1/proxies",
+    headers={"Authorization": f"Bearer {api_key}"}
+)
+proxies = response.json()</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Billing Section -->
+            <section id="billing" class="dashboard-section">
+                <div class="section-title">
+                    <h1>Billing</h1>
+                    <p>Manage subscriptions and payment history</p>
+                </div>
+
+                <div class="billing-overview">
+                    <div class="current-plan-card">
+                        <div class="plan-info">
+                            <h3 id="current-plan-name">Shared Basic</h3>
+                            <p id="current-plan-status">Free Trial Active</p>
+                        </div>
+                        <div class="plan-price">
+                            <span class="price" id="current-plan-price">$0.00</span>
+                            <span class="period">/mo</span>
+                        </div>
+                        <div class="plan-expiry">
+                            <i class="fas fa-calendar"></i>
+                            <span id="plan-expiry">Expires: -</span>
+                        </div>
+                        <a href="index.html#pricing" class="btn btn-primary">
+                            Change Plan
+                        </a>
+                    </div>
+                </div>
+
+                <div class="billing-history">
+                    <h3>Payment History</h3>
+                    <div class="billing-table-container">
+                        <table class="billing-table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Description</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                    <th>Receipt</th>
+                                </tr>
+                            </thead>
+                            <tbody id="billing-history">
+                                <tr>
+                                    <td colspan="5" class="empty-state">
+                                        No payment history
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Settings Section -->
+            <section id="settings" class="dashboard-section">
+                <div class="section-title">
+                    <h1>Settings</h1>
+                    <p>Manage account and proxy settings</p>
+                </div>
+
+                <div class="settings-grid">
+                    <div class="settings-card">
+                        <h3>Profile</h3>
+                        <form id="profile-form">
+                            <div class="form-group">
+                                <label for="settings-name">Name</label>
+                                <input type="text" id="settings-name" class="form-input">
+                            </div>
+                            <div class="form-group">
+                                <label for="settings-email">Email</label>
+                                <input type="email" id="settings-email" class="form-input" disabled>
+                            </div>
+                            <button type="submit" class="btn btn-primary">
+                                Save
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="settings-card">
+                        <h3>Change Password</h3>
+                        <form id="password-form">
+                            <div class="form-group">
+                                <label for="current-password">Current Password</label>
+                                <input type="password" id="current-password" class="form-input">
+                            </div>
+                            <div class="form-group">
+                                <label for="new-password">New Password</label>
+                                <input type="password" id="new-password" class="form-input">
+                            </div>
+                            <div class="form-group">
+                                <label for="confirm-password">Confirm New Password</label>
+                                <input type="password" id="confirm-password" class="form-input">
+                            </div>
+                            <button type="submit" class="btn btn-primary">
+                                Change
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="settings-card">
+                        <h3>Proxy Defaults</h3>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h4>Auto IP Rotation</h4>
+                                <p>Automatically change IP at set intervals</p>
+                            </div>
+                            <label class="toggle">
+                                <input type="checkbox" id="auto-rotate">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h4>Rotation Interval</h4>
+                                <p>IP rotation period (minutes)</p>
+                            </div>
+                            <select class="form-select" id="rotation-interval">
+                                <option value="5">5 min</option>
+                                <option value="10">10 min</option>
+                                <option value="30">30 min</option>
+                                <option value="60">60 min</option>
+                            </select>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h4>Default Country</h4>
+                                <p>Default country for new proxies</p>
+                            </div>
+                            <select class="form-select" id="default-country">
+                                <option value="US">🇺🇸 USA</option>
+                                <option value="JP">🇯🇵 Japan</option>
+                                <option value="KR">🇰🇷 Korea</option>
+                                <option value="UK">🇬🇧 UK</option>
+                                <option value="DE">🇩🇪 Germany</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="settings-card danger-zone">
+                        <h3>Danger Zone</h3>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h4>Delete Account</h4>
+                                <p>Permanently delete all data</p>
+                            </div>
+                            <button class="btn btn-danger btn-small" onclick="deleteAccount()">
+                                Delete Account
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Purchase Modal -->
+    <div class="modal-overlay" id="modal-overlay">
+        <div class="modal" id="purchase-proxy-modal" style="display: none; max-width: 600px;">
+            <div class="modal-header">
+                <h3>Purchase Proxy</h3>
+                <span class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></span>
+            </div>
+            <div class="modal-body">
+                <form id="proxy-purchase-form">
+                    <div class="form-group">
+                        <label>Proxy Type</label>
+                        <div class="product-type-display" id="selected-product-type">
+                            <i class="fas fa-home"></i>
+                            <span>Residential Proxies</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="proxy-quantity">Quantity</label>
+                        <input type="number" id="proxy-quantity" class="form-input" value="1" min="1" max="100">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="proxy-duration">Duration (days)</label>
+                        <select id="proxy-duration" class="form-select">
+                            <option value="7">7 days</option>
+                            <option value="30" selected>30 days</option>
+                            <option value="90">90 days</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="proxy-location">Location</label>
+                        <select id="proxy-location" class="form-select">
+                            <option value="US">🇺🇸 United States</option>
+                            <option value="GB">🇬🇧 United Kingdom</option>
+                            <option value="DE">🇩🇪 Germany</option>
+                            <option value="JP">🇯🇵 Japan</option>
+                            <option value="KR">🇰🇷 South Korea</option>
+                            <option value="SG">🇸🇬 Singapore</option>
+                            <option value="AU">🇦🇺 Australia</option>
+                            <option value="CA">🇨🇦 Canada</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="proxy-protocol">Protocol</label>
+                        <select id="proxy-protocol" class="form-select">
+                            <option value="HTTP">HTTP</option>
+                            <option value="HTTPS">HTTPS</option>
+                            <option value="SOCKS5">SOCKS5</option>
+                        </select>
+                    </div>
+
+                    <div class="purchase-summary">
+                        <div class="summary-row">
+                            <span>Subtotal</span>
+                            <span id="purchase-subtotal">$0.00</span>
+                        </div>
+                        <div class="summary-row total">
+                            <span>Total</span>
+                            <span id="purchase-total">$0.00</span>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block btn-large">
+                        <i class="fas fa-shopping-cart"></i>
+                        Complete Purchase
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div class="modal" id="proxy-detail-modal" style="display: none; max-width: 600px;">
+            <div class="modal-header">
+                <h3>Proxy Details</h3>
+                <span class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></span>
+            </div>
+            <div class="modal-body" id="proxy-detail-content">
+                <!-- Content will be populated by JS -->
+            </div>
+        </div>
+
+        <div class="modal" id="ip-history-modal" style="display: none; max-width: 700px;">
+            <div class="modal-header">
+                <h3>IP History Report</h3>
+                <span class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></span>
+            </div>
+            <div class="modal-body" id="ip-history-content">
+                <!-- Content will be populated by JS -->
+            </div>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toast-container"></div>
+
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
